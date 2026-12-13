@@ -640,12 +640,12 @@ function draw(){
  c.globalAlpha=1;
 }
 const messages=[
-'你寄来的纸飞机，落在了我晾衣服的绳子上。这里一天有四十三个小时，衬衫还没干，我已经读了三遍。',
-'我们这里的太阳落得很慢。今天我骑车追着它，沿海岸多骑了七公里，好把你写的最后一页读完。',
-'这儿有两个太阳，人也有两道影子。我回家时把信举过头顶。你看，地上就有两只鸟在飞。',
-'等你的信绕完这一大圈，窗台上的薄荷又长出两片叶子。我摘了一片夹在回信里。拆开的时候，闻到了吗？',
-'两条航线都能到我家。你来的那条能看见星河，另一条经过面包店。下次我带你走另一条。',
-'信绕着两颗星，画了一个没有尽头的圈。我把它沿着折痕重新叠好，机头对准了你。现在，去看看信箱吧。'
+'这里的云走得特别慢。下午两点，窗外有一朵云，长得像颗土豆。四点再看，发芽了。',
+'今天沿着海岸骑了七公里，想给你拍张日落。回去翻了半天，最想发给你的，还是海鸥叼走我半个三明治的那张。',
+'这儿有两个太阳，连影子都是成双的。我试着用手比了只兔子，墙上那两只刚好碰了碰鼻子。',
+'今天绕了点远路，碰见一块路牌，上面写着「前方有流星，许愿请靠边」。我靠边站了一会儿，也替你许了一个。',
+'从邮局回家有两条路。走左边能省八分钟，走右边能看见面包店橱窗里睡觉的那只大橘猫。你猜我走哪边？',
+'更正一下，面包店里有两只橘猫。今天它们头一回分开睡。<br>就这么点事，还让你绕了两颗星。'
 ], tips=['把机头再抬高一点，速度先保持不变。','往下多飞一段，让引力把你拉回来。','方向已经合适。慢一点，两颗星会轮流拉你。','向左上飞，贴近紫色行星，再绕回右侧。','下方有一条近路，想收齐星光就从左上方的小行星旁穿过。','先绕左边的星，再从正中间穿过。试试稍微提高速度。'];
 function showNote(s,em=false){$('notice').textContent=s;$('notice').className=em?'em':''}
 function count(n){stars=n;$('count').innerHTML=[0,1,2].map(j=>j<n?icons.star.replace('<svg','<svg class="shine"'):icons.star).join('');$('count').setAttribute('aria-label','本次收集 '+n+' 颗星')}
@@ -700,7 +700,7 @@ function letter(){
 }
 function finale(){
  Score.fx('final');let n=record.reduce((a,b)=>a+b,0);
- dialog('<small>EARTH　/　'+n+' OF 18　✦</small><h2>致屏幕前的你</h2><p>你说，「你自己想」。<br>于是我想，要是你随手敲下的几个字，真的能飞到宇宙另一头，会有什么飞回来？</p><p>我试了六次。<br>有一回，带回了一片薄荷。</p><strong>'+(n===18?'十八颗星，一颗也没落下。':'谢谢你把六封信都送到了。')+'</strong><div class="foot"><button id="routes" class="sub">查看航线</button><button class="main" id="last">再次出发　→</button></div>',true);
+ dialog('<small>EARTH　/　'+n+' OF 18　✦</small><h2>给你</h2><p>翻了翻寄件箱，六封信，没一件正事。</p><p>不过，路上碰见一点好玩的事，不用想，就知道讲给谁听。<br>我觉得这挺好的。</p><strong>对了，那朵云后来开花了。</strong><div class="foot"><button id="routes" class="sub">查看航线</button><button class="main" id="last">再次出发　→</button></div>',true);
  $('routes').onclick=map;$('last').onclick=()=>show(0)
 }
 function hint(){
